@@ -1,0 +1,19 @@
+{
+  "hasCompletedOnboarding": true,
+  "hasSeenAutoDefaultNudge": true,
+  "bypassPermissionsModeAccepted": true,
+  "projects": {
+    "/": {
+      "hasTrustDialogAccepted": true
+    }
+  },
+  "mcpServers": {
+    "mcp-gateway": {
+      "type": "http",
+      "url": "${MCP_GATEWAY_URL}",
+      "headers": {
+        "Authorization": "Bearer ${MCP_SENTINEL_TOKEN_NAME}"
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: workload
+displayName: sandboxer-personal
+description: Claude Code with the agent config of sandboxer, for a claude.ai account
+sourceUrl: https://github.com/crionuke/sandboxer
+
+capabilities:
+  - type: com.docker.sandbox/sbx@1
+
+  - type: com.docker.sandbox/credential@1
+    name: Anthropic access
+    optional: true
+    description: Anthropic access through claude.ai OAuth
+    config:
+      service: anthropic
+      phase: runtime
+      oauth:
+        tokenEndpoint: {host: platform.claude.com, path: /v1/oauth/token}
+        sentinels:
+          accessToken: sk-ant-oat01-proxy-managed
+          refreshToken: sk-ant-ort01-proxy-managed
+        credentialFile:
+          path: ~/.claude/.credentials.json
+          structure:
+            claudeAiOauth:
+              accessToken: "{{.AccessToken}}"
+              refreshToken: "{{.RefreshToken}}"
+              expiresAt: "{{.ExpiresAt}}"
+              scopes: "{{.Scopes}}"
+            primaryApiKey: "{{.PrimaryApiKey}}"
+
+  - type: com.docker.sandbox/credential@1
+    optional: true
+    description: GitHub access for gh and git
+    config:
+      service: github
+      phase: runtime
+      apiKey:
+        name: GH_TOKEN
+        proxyManaged: true
+        inject:
+          - {domain: api.github.com, header: Authorization, format: "Bearer %s"}
+          - {domain: github.com, scheme: basic, username: x-access-token}
+
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      install:
+        allow:
+          - github.com
+          - api.github.com
+          - codeload.github.com
+      runtime:
+        allow:
+          - api.anthropic.com
+          - platform.claude.com
+          - downloads.claude.ai
+          - claude.com
+          - mcp-proxy.anthropic.com
+          - bridge.claudeusercontent.com
+          - github.com
+          - api.github.com
+          - codeload.github.com
+          - "*.githubusercontent.com"
+          - registry.npmjs.org
+          - pypi.org
+          - files.pythonhosted.org
+          - api.telegram.org
+          - localhost
+          - 127.0.0.1
+          - 192.168.0.0/16
+
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - description: Write ~/.claude.json from the template and trust the project folder
+          command: bash /opt/sandboxer/write_claude_json.sh /opt/sandboxer/claude.json /home/agent/.claude.json
+          user: agent
+          env: [WORKSPACE_DIR]
+
+        - description: Register the plugin seed, so that the plugins load in the first session
+          command: >-
+            HOME=/home/agent PATH="/home/agent/.local/bin:${PATH}" claude plugin list >/dev/null ||
+            echo "Warning: claude plugin list failed. The plugins load from the second session." >&2
+          user: "1000"
+          env: [CLAUDE_CODE_PLUGIN_SEED_DIR]
