@@ -85,7 +85,7 @@ For example:
 | Path | Contents |
 | --- | --- |
 | `run.sh` | Stages the kit, registers the MCP servers, makes or starts the sandbox and opens Claude or Bash in it. |
-| `stage.sh` | Stages the kit context: `kits/common` with `kits/<kit>` on it, and the version file. |
+| `kits/stage.sh` | Stages the kit context: `kits/common` with `kits/<kit>` on it, and the version file. |
 | `kits/common/kit.dockerfile` | The image: it extends `docker.io/sbx/claude`, with one block for each tool set. |
 | `kits/common/rootfs/` | The files of the image at their paths in the sandbox: `kits/common/rootfs/<path>` is `/<path>`. |
 | `kits/common/rootfs/etc/claude-code/` | The managed config of Claude Code: `CLAUDE.md`, the managed settings, the skill `notify-admin`, the rules and the docs of the development flow. |

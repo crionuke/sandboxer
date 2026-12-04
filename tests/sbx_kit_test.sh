@@ -16,7 +16,8 @@ file_list() {
     (cd "$1" && find -L . -type f ! -name .DS_Store ! -path '*/__pycache__/*' | sort)
 }
 
-expect_equals "bedrock common personal" "$(cd "${KITS_SOURCE_DIR}" && echo *)" "kits/ has the common part and two kits"
+expect_equals "bedrock common personal stage.sh" "$(cd "${KITS_SOURCE_DIR}" && echo *)" \
+    "kits/ has the common part, two kits and stage.sh"
 expect_equals "exit 2" "$(bash "${STAGE_SCRIPT}" "${WORK_DIR}/no-kit" c1 2>/dev/null || echo "exit $?")" \
     "stage.sh needs the commit and the kit name"
 for NAME in common unknown; do

@@ -63,7 +63,7 @@ make_sandbox() {
         mkdir -p "${KITS_DIR}"
         find "${KITS_DIR}" -mindepth 1 -maxdepth 1 ! -name "sandboxer-*-${COMMIT:0:12}" -exec rm -rf {} +
         rm -rf "${KIT_DIR}.tmp"
-        bash "${REPO_DIR}/stage.sh" "${KIT_DIR}.tmp" "${COMMIT}" "${KIT}" || { rm -rf "${KIT_DIR}.tmp"; exit 1; }
+        bash "${REPO_DIR}/kits/stage.sh" "${KIT_DIR}.tmp" "${COMMIT}" "${KIT}" || { rm -rf "${KIT_DIR}.tmp"; exit 1; }
         mv "${KIT_DIR}.tmp" "${KIT_DIR}"
     fi
     mkdir -p "${PROJECTS}" "${SANDBOX_KITS_DIR}"
