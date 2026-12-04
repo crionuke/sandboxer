@@ -7,7 +7,7 @@ if [[ $# -ne 3 ]]; then
     exit 2
 fi
 
-KITS_SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/kits" && pwd -P)"
+KITS_SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 KIT_DIR="$1"
 COMMIT="$2"
 KIT_NAME="$3"
